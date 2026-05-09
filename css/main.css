@@ -142,14 +142,27 @@ body {
 .table-container {
     background: var(--card-bg);
     border-radius: var(--radius-md);
-    overflow: hidden;
+    overflow-x: auto; /* Enable horizontal scroll */
     border: 1px solid var(--border);
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
 }
 
 table {
     width: 100%;
     border-collapse: separate;
     border-spacing: 0;
+    min-width: 600px; /* Ensure table doesn't squash too much */
+}
+
+@media (max-width: 600px) {
+    table {
+        font-size: 0.75rem; /* Auto-shrink font on small screens */
+        min-width: 450px;
+    }
+    td, th {
+        padding: 12px 10px;
+    }
 }
 
 th {

@@ -37,6 +37,25 @@ const Utils = {
         const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', newTheme);
         localStorage.setItem('theme', newTheme);
+    },
+
+    adjustTableFontSize: () => {
+        const tables = document.querySelectorAll('table');
+        tables.forEach(table => {
+            const container = table.parentElement;
+            if (container && container.classList.contains('table-container')) {
+                const containerWidth = container.offsetWidth;
+                const tableWidth = table.scrollWidth;
+                
+                if (tableWidth > containerWidth && window.innerWidth < 768) {
+                    const ratio = containerWidth / tableWidth;
+                    const newFontSize = Math.max(0.65, 0.9 * ratio);
+                    table.style.fontSize = `${newFontSize}rem`;
+                } else {
+                    table.style.fontSize = '';
+                }
+            }
+        });
     }
 };
 
@@ -56,8 +75,11 @@ document.addEventListener('click', (e) => {
     }
 });
 
-// Load saved theme
+// Load saved theme and adjust tables
 document.addEventListener('DOMContentLoaded', () => {
     const savedTheme = localStorage.getItem('theme') || 'light';
     document.documentElement.setAttribute('data-theme', savedTheme);
+    Utils.adjustTableFontSize();
 });
+
+window.addEventListener('resize', Utils.adjustTableFontSize);
