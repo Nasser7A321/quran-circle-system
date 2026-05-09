@@ -72,10 +72,13 @@ function toggleSidebar() {
 // Close sidebar when clicking outside on mobile
 document.addEventListener('click', (e) => {
     const sidebar = document.querySelector('.sidebar');
-    const toggle = document.querySelector('.menu-toggle');
-    if (window.innerWidth <= 768 && sidebar && sidebar.classList.contains('active')) {
+    const toggle = document.querySelector('.sidebar-toggle');
+    const isMobile = window.innerWidth <= 768;
+    
+    if (isMobile && document.body.classList.contains('sidebar-active')) {
+        // If click is outside sidebar AND outside the toggle button
         if (!sidebar.contains(e.target) && !toggle.contains(e.target)) {
-            sidebar.classList.remove('active');
+            document.body.classList.remove('sidebar-active');
         }
     }
 });

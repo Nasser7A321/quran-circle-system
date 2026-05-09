@@ -44,9 +44,22 @@ body.sidebar-closed .main-content {
 .sidebar-header {
     display: flex;
     align-items: center;
-    gap: 15px;
+    justify-content: space-between;
     margin-bottom: 50px;
     padding: 0 10px;
+}
+
+.sidebar-close {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .sidebar-close { display: block; }
 }
 
 .sidebar-header .logo-icon {
@@ -149,6 +162,8 @@ body.sidebar-closed .main-content {
     font-size: 1.2rem;
     transition: var(--transition);
     box-shadow: var(--shadow-soft);
+    position: relative;
+    z-index: 1100; /* Higher than sidebar */
 }
 
 .sidebar-toggle:hover {
