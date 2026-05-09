@@ -3,45 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>لوحة تحكم المدير - نظام الحلقات</title>
+    <title>لوحة المدير | نظام إدارة الحلقات</title>
     <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/dashboard.css">
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
     <div class="dashboard-container">
         <aside class="sidebar">
             <div class="sidebar-header">
+                <div class="logo-icon"><i class="fas fa-quran"></i></div>
                 <h3>إدارة الحلقات</h3>
             </div>
             <ul class="sidebar-menu">
-                <li><a href="#" class="active" onclick="showSection('overview')"><i class="fas fa-home"></i> نظرة عامة</a></li>
-                <li><a href="#" onclick="showSection('users')"><i class="fas fa-users"></i> إدارة المستخدمين</a></li>
-                <li><a href="#" onclick="showSection('circles')"><i class="fas fa-mosque"></i> إدارة الحلقات</a></li>
-                <li><a href="#" onclick="showSection('reports')"><i class="fas fa-chart-bar"></i> التقارير</a></li>
-                <li><a href="#" onclick="showSection('settings')"><i class="fas fa-cog"></i> الإعدادات</a></li>
-                <li><a href="#" onclick="Auth.logout()"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a></li>
+                <li><a href="#" class="active" onclick="showSection('overview')"><i class="fas fa-home"></i> <span>الرئيسية</span></a></li>
+                <li><a href="#" onclick="showSection('students')"><i class="fas fa-user-graduate"></i> <span>إدارة الطلاب</span></a></li>
+                <li><a href="#" onclick="showSection('teachers')"><i class="fas fa-chalkboard-teacher"></i> <span>إدارة المعلمين</span></a></li>
+                <li><a href="#" onclick="showSection('parents')"><i class="fas fa-users"></i> <span>أولياء الأمور</span></a></li>
+                <li><a href="#" onclick="showSection('circles')"><i class="fas fa-circle-nodes"></i> <span>الحلقات</span></a></li>
+                <li><a href="#" onclick="showSection('reports')"><i class="fas fa-chart-pie"></i> <span>التقارير</span></a></li>
+                <li><a href="#" onclick="showSection('settings')"><i class="fas fa-cog"></i> <span>الإعدادات</span></a></li>
+                <li style="margin-top: auto;"><a href="#" onclick="Auth.logout()" style="color: var(--danger);"><i class="fas fa-sign-out-alt"></i> <span>تسجيل الخروج</span></a></li>
             </ul>
         </aside>
 
         <main class="main-content">
             <header class="top-header">
-                <div class="header-title flex" style="gap:10px; align-items:center;">
+                <div class="header-title flex-center" style="gap:15px;">
                     <button class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
-                    <h2 id="section-title">نظرة عامة</h2>
+                    <h2 id="section-title">الرئيسية</h2>
                 </div>
                 <div class="header-actions flex" style="gap:15px; align-items:center;">
-                    <button class="btn btn-secondary btn-sm" onclick="Utils.toggleDarkMode()" title="تبديل الوضع الليلي">
+                    <button class="btn btn-secondary" onclick="Utils.toggleDarkMode()" title="تبديل الوضع">
                         <i class="fas fa-moon"></i>
-                    </button>
-                    <button class="btn btn-accent btn-sm" onclick="Utils.exportToJSON('users')" title="نسخ احتياطي للمستخدمين">
-                        <i class="fas fa-download"></i>
                     </button>
                     <div class="user-profile">
                         <span id="user-name">المدير العام</span>
-                        <div class="user-avatar">م</div>
+                        <div class="user-avatar">أ</div>
                     </div>
                 </div>
             </header>
@@ -49,59 +47,87 @@
             <!-- Overview Section -->
             <section id="overview-section" class="content-section">
                 <div class="stats-grid">
-                    <div class="stat-card">
-                        <span class="label">إجمالي الطلاب</span>
+                    <div class="card stat-card">
+                        <div class="icon-box" style="background: #ecfdf5; color: #059669;"><i class="fas fa-user-graduate"></i></div>
                         <span class="value" id="total-students">0</span>
+                        <span class="label">إجمالي الطلاب</span>
                     </div>
-                    <div class="stat-card">
-                        <span class="label">إجمالي المعلمين</span>
+                    <div class="card stat-card">
+                        <div class="icon-box" style="background: #eff6ff; color: #2563eb;"><i class="fas fa-chalkboard-teacher"></i></div>
                         <span class="value" id="total-teachers">0</span>
+                        <span class="label">إجمالي المعلمين</span>
                     </div>
-                    <div class="stat-card">
-                        <span class="label">عدد الحلقات</span>
+                    <div class="card stat-card">
+                        <div class="icon-box" style="background: #fef3c7; color: #d97706;"><i class="fas fa-circle-nodes"></i></div>
                         <span class="value" id="total-circles">0</span>
-                    </div>
-                    <div class="stat-card">
-                        <span class="label">نسبة الحضور اليوم</span>
-                        <span class="value">95%</span>
+                        <span class="label">الحلقات النشطة</span>
                     </div>
                 </div>
+                
                 <div class="card">
                     <h3>آخر النشاطات</h3>
-                    <div class="table-container">
+                    <div class="table-container mt-20">
                         <table>
-                            <thead>
-                                <tr>
-                                    <th>النشاط</th>
-                                    <th>المستخدم</th>
-                                    <th>التاريخ</th>
-                                </tr>
-                            </thead>
+                            <thead><tr><th>النشاط</th><th>المستخدم</th><th>التاريخ</th></tr></thead>
                             <tbody id="recent-activities">
-                                <!-- Activities will be loaded here -->
+                                <tr><td colspan="3" class="text-center">لا توجد نشاطات حديثة</td></tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
             </section>
 
-            <!-- Users Section -->
-                <section id="users-section" class="content-section" style="display: none;">
+            <!-- Students Section -->
+            <section id="students-section" class="content-section" style="display: none;">
                 <div class="card">
                     <div class="flex-between">
-                        <h3>قائمة المستخدمين</h3>
-                        <button class="btn btn-primary btn-sm" onclick="openModal('userModal')"><i class="fas fa-plus"></i> إضافة مستخدم</button>
+                        <h3>إدارة الطلاب</h3>
+                        <button class="btn btn-primary" onclick="openUserModal('student')"><i class="fas fa-plus"></i> إضافة طالب</button>
+                    </div>
+                    <div class="mt-20 flex" style="gap:10px;">
+                        <input type="text" class="form-control" placeholder="بحث عن طالب..." onkeyup="filterTable('students-table', this.value)">
                     </div>
                     <div class="table-container mt-20">
-                        <table id="users-table">
-                            <thead>
-                                <tr>
-                                    <th>الاسم</th>
-                                    <th>اسم المستخدم</th>
-                                    <th>الدور</th>
-                                    <th>الإجراءات</th>
-                                </tr>
-                            </thead>
+                        <table id="students-table">
+                            <thead><tr><th>الاسم</th><th>الحلقة</th><th>تاريخ الانضمام</th><th>الإجراءات</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Teachers Section -->
+            <section id="teachers-section" class="content-section" style="display: none;">
+                <div class="card">
+                    <div class="flex-between">
+                        <h3>إدارة المعلمين</h3>
+                        <button class="btn btn-primary" onclick="openUserModal('teacher')"><i class="fas fa-plus"></i> إضافة معلم</button>
+                    </div>
+                    <div class="mt-20 flex" style="gap:10px;">
+                        <input type="text" class="form-control" placeholder="بحث عن معلم..." onkeyup="filterTable('teachers-table', this.value)">
+                    </div>
+                    <div class="table-container mt-20">
+                        <table id="teachers-table">
+                            <thead><tr><th>الاسم</th><th>عدد الحلقات</th><th>الحالة</th><th>الإجراءات</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Parents Section -->
+            <section id="parents-section" class="content-section" style="display: none;">
+                <div class="card">
+                    <div class="flex-between">
+                        <h3>أولياء الأمور</h3>
+                        <button class="btn btn-primary" onclick="openUserModal('parent')"><i class="fas fa-plus"></i> إضافة ولي أمر</button>
+                    </div>
+                    <div class="mt-20 flex" style="gap:10px;">
+                        <input type="text" class="form-control" placeholder="بحث عن ولي أمر..." onkeyup="filterTable('parents-table', this.value)">
+                    </div>
+                    <div class="table-container mt-20">
+                        <table id="parents-table">
+                            <thead><tr><th>الاسم</th><th>الأبناء المرتبطين</th><th>الإجراءات</th></tr></thead>
                             <tbody></tbody>
                         </table>
                     </div>
@@ -109,184 +135,50 @@
             </section>
 
             <!-- Circles Section -->
-             <section id="circles-section" class="content-section" style="display: none;">
+            <section id="circles-section" class="content-section" style="display: none;">
                 <div class="card">
                     <div class="flex-between">
                         <h3>إدارة الحلقات</h3>
-                        <button class="btn btn-primary btn-sm" onclick="openModal('circleModal')"><i class="fas fa-plus"></i> إضافة حلقة</button>
+                        <button class="btn btn-primary" onclick="openCircleModal()"><i class="fas fa-plus"></i> إنشاء حلقة</button>
+                    </div>
+                    <div class="mt-20 flex" style="gap:10px;">
+                        <input type="text" class="form-control" placeholder="بحث عن حلقة..." onkeyup="filterTable('circles-table', this.value)">
                     </div>
                     <div class="table-container mt-20">
                         <table id="circles-table">
-                            <thead>
-                                <tr>
-                                    <th>اسم الحلقة</th>
-                                    <th>المستوى</th>
-                                    <th>المعلم</th>
-                                    <th>الوقت</th>
-                                    <th>الإجراءات</th>
-                                </tr>
-                            </thead>
+                            <thead><tr><th>اسم الحلقة</th><th>المعلم</th><th>المستوى</th><th>الطلاب</th><th>الإجراءات</th></tr></thead>
                             <tbody></tbody>
                         </table>
                     </div>
-                </div>
-            </section>
-
-            <!-- Reports Section -->
-            <section id="reports-section" class="content-section" style="display: none;">
-                <div class="grid" style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
-                    <div class="card">
-                        <h3>تقرير الحضور العام</h3>
-                        <p>نسبة الحضور الإجمالية: 92%</p>
-                        <button class="btn btn-secondary mt-20">تصدير PDF</button>
-                    </div>
-                    <div class="card">
-                        <h3>تقرير الإنجاز</h3>
-                        <p>متوسط الحفظ الأسبوعي: 5 صفحات</p>
-                        <button class="btn btn-secondary mt-20">تصدير Excel</button>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Settings Section -->
-            <section id="settings-section" class="content-section" style="display: none;">
-                <div class="card" style="max-width: 600px;">
-                    <h3>إعدادات النظام</h3>
-                    <form class="mt-20">
-                        <div class="form-group">
-                            <label>اسم المركز</label>
-                            <input type="text" class="form-control" value="مركز تحفيظ القرآن الكريم">
-                        </div>
-                        <div class="form-group">
-                            <label>شعار المركز (رابط)</label>
-                            <input type="text" class="form-control" placeholder="https://example.com/logo.png">
-                        </div>
-                        <div class="form-group">
-                            <label>أوقات العمل</label>
-                            <input type="text" class="form-control" value="من 4:00 عصراً إلى 8:00 مساءً">
-                        </div>
-                        <button type="button" class="btn btn-primary" onclick="Utils.showToast('تم حفظ الإعدادات', 'success')">حفظ التغييرات</button>
-                    </form>
                 </div>
             </section>
         </main>
     </div>
 
-    <!-- Modals -->
     <!-- User Modal -->
-    <div id="userModal" class="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
-        <div class="card" style="max-width:500px; margin:50px auto;">
+    <div id="userModal" class="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000; backdrop-filter: blur(4px);">
+        <div class="card" style="max-width:500px; margin:50px auto; border:none; box-shadow: var(--shadow-lg);">
             <h3 id="userModalTitle">إضافة مستخدم</h3>
-            <form id="userForm">
+            <form id="userForm" class="mt-20">
                 <input type="hidden" id="edit-user-id">
+                <input type="hidden" id="user-role">
                 <div class="form-group">
                     <label>الاسم الكامل</label>
-                    <input type="text" id="new-name" class="form-control" required>
+                    <input type="text" id="new-name" class="form-control" required placeholder="أدخل الاسم الثلاثي">
                 </div>
                 <div class="form-group">
                     <label>اسم المستخدم</label>
-                    <input type="text" id="new-username" class="form-control" required>
+                    <input type="text" id="new-username" class="form-control" required placeholder="username">
                 </div>
                 <div class="form-group">
                     <label>كلمة المرور</label>
-                    <input type="password" id="new-password" class="form-control" required>
+                    <input type="password" id="new-password" class="form-control" required placeholder="••••••••">
                 </div>
-                <div class="form-group">
-                    <label>الدور</label>
-                    <select id="new-role" class="form-control">
-                        <option value="teacher">معلم</option>
-                        <option value="student">طالب</option>
-                        <option value="parent">ولي أمر</option>
-                        <option value="evaluator">مقيّم</option>
-                    </select>
-                </div>
-                <div class="flex-center" style="gap:10px;">
-                    <button type="submit" class="btn btn-primary">حفظ</button>
-                    <button type="button" class="btn btn-secondary" onclick="closeModal('userModal')">إلغاء</button>
+                <div class="flex-center" style="gap:12px; margin-top:30px;">
+                    <button type="submit" class="btn btn-primary" style="flex:1; justify-content:center;">حفظ البيانات</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('userModal')" style="flex:1; justify-content:center;">إلغاء</button>
                 </div>
             </form>
-        </div>
-    </div>
-
-    <!-- Circle Modal -->
-    <div id="circleModal" class="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
-        <div class="card" style="max-width:500px; margin:50px auto;">
-            <h3 id="circleModalTitle">إضافة حلقة</h3>
-            <form id="circleForm">
-                <input type="hidden" id="edit-circle-id">
-                <div class="form-group">
-                    <label>اسم الحلقة</label>
-                    <input type="text" id="circle-name" class="form-control" required>
-                </div>
-                <div class="form-group">
-                    <label>المستوى</label>
-                    <input type="text" id="circle-level" class="form-control" required>
-                </div>
-                <div class="form-group">
-                    <label>المعلم المسؤول</label>
-                    <select id="circle-teacher" class="form-control" required></select>
-                </div>
-                <div class="form-group">
-                    <label>الوقت</label>
-                    <input type="text" id="circle-time" class="form-control" placeholder="مثلاً: 05:00 AM" required>
-                </div>
-                <div class="flex-center" style="gap:10px;">
-                    <button type="submit" class="btn btn-primary">حفظ</button>
-                    <button type="button" class="btn btn-secondary" onclick="closeModal('circleModal')">إلغاء</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Student Transfer Modal -->
-    <div id="transferModal" class="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
-        <div class="card" style="max-width:400px; margin:100px auto;">
-            <h3>نقل طالب إلى حلقة أخرى</h3>
-            <form id="transferForm">
-                <input type="hidden" id="transfer-student-id">
-                <div class="form-group">
-                    <label>الطالب</label>
-                    <input type="text" id="transfer-student-name" class="form-control" readonly>
-                </div>
-                <div class="form-group">
-                    <label>الحلقة الجديدة</label>
-                    <select id="new-circle-id" class="form-control" required></select>
-                </div>
-                <div class="flex-center" style="gap:10px;">
-                    <button type="submit" class="btn btn-primary">تأكيد النقل</button>
-                    <button type="button" class="btn btn-secondary" onclick="closeModal('transferModal')">إلغاء</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- Student Profile Modal -->
-    <div id="studentProfileModal" class="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
-        <div class="card" style="max-width:800px; margin:30px auto; max-height:90vh; overflow-y:auto;">
-            <div class="flex-between">
-                <h3 id="profile-student-name">ملف الطالب</h3>
-                <button class="btn btn-secondary btn-sm" onclick="closeModal('studentProfileModal')">إغلاق</button>
-            </div>
-            <div class="grid mt-20" style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
-                <div class="card">
-                    <h4>سجل التسميع</h4>
-                    <div class="table-container">
-                        <table id="profile-progress-table">
-                            <thead><tr><th>التاريخ</th><th>السورة</th><th>المقدار</th></tr></thead>
-                            <tbody></tbody>
-                        </table>
-                    </div>
-                </div>
-                <div class="card">
-                    <h4>سجل الحضور</h4>
-                    <div class="table-container">
-                        <table id="profile-attendance-table">
-                            <thead><tr><th>التاريخ</th><th>الحالة</th></tr></thead>
-                            <tbody></tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
         </div>
     </div>
 

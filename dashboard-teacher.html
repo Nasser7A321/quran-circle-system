@@ -3,41 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>لوحة تحكم المعلم - نظام الحلقات</title>
+    <title>لوحة المعلم | نظام إدارة الحلقات</title>
     <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/dashboard.css">
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
     <div class="dashboard-container">
-        <aside class="sidebar" style="background: #1a237e;">
+        <aside class="sidebar">
             <div class="sidebar-header">
+                <div class="logo-icon"><i class="fas fa-quran"></i></div>
                 <h3>بوابة المعلم</h3>
             </div>
             <ul class="sidebar-menu">
-                <li><a href="#" class="active" onclick="showSection('my-circles')"><i class="fas fa-users"></i> حلقاتي</a></li>
-                <li><a href="#" onclick="showSection('attendance')"><i class="fas fa-clipboard-check"></i> تسجيل الحضور</a></li>
-                <li><a href="#" onclick="showSection('progress')"><i class="fas fa-book-open"></i> متابعة الحفظ</a></li>
-                <li><a href="#" onclick="showSection('messages')"><i class="fas fa-envelope"></i> الرسائل</a></li>
-                <li><a href="#" onclick="Auth.logout()"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a></li>
+                <li><a href="#" class="active" onclick="showSection('my-circles')"><i class="fas fa-layer-group"></i> <span>حلقاتي</span></a></li>
+                <li><a href="#" onclick="showSection('attendance')"><i class="fas fa-calendar-check"></i> <span>تسجيل الحضور</span></a></li>
+                <li><a href="#" onclick="showSection('progress')"><i class="fas fa-book-open"></i> <span>متابعة الحفظ</span></a></li>
+                <li><a href="#" onclick="showSection('messages')"><i class="fas fa-envelope"></i> <span>الرسائل</span></a></li>
+                <li style="margin-top: auto;"><a href="#" onclick="Auth.logout()" style="color: var(--danger);"><i class="fas fa-sign-out-alt"></i> <span>تسجيل الخروج</span></a></li>
             </ul>
         </aside>
 
         <main class="main-content">
             <header class="top-header">
-                <div class="header-title flex" style="gap:10px; align-items:center;">
+                <div class="header-title flex-center" style="gap:15px;">
                     <button class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
                     <h2 id="section-title">حلقاتي</h2>
                 </div>
                 <div class="header-actions flex" style="gap:15px; align-items:center;">
-                    <button class="btn btn-secondary btn-sm" onclick="Utils.toggleDarkMode()" title="تبديل الوضع الليلي">
-                        <i class="fas fa-moon"></i>
-                    </button>
+                    <button class="btn btn-secondary" onclick="Utils.toggleDarkMode()"><i class="fas fa-moon"></i></button>
                     <div class="user-profile">
                         <span id="user-name">المعلم</span>
-                        <div class="user-avatar" style="background: var(--teacher-color);">ع</div>
+                        <div class="user-avatar" style="background: var(--secondary-color);">م</div>
                     </div>
                 </div>
             </header>
@@ -45,20 +42,19 @@
             <!-- My Circles Section -->
             <section id="my-circles-section" class="content-section">
                 <div class="stats-grid">
-                    <div class="stat-card">
-                        <span class="label">عدد الحلقات</span>
-                        <span class="value" id="teacher-circles-count">0</span>
-                    </div>
-                    <div class="stat-card">
-                        <span class="label">إجمالي الطلاب</span>
+                    <div class="card stat-card">
+                        <div class="icon-box" style="background: #ecfdf5; color: #059669;"><i class="fas fa-users"></i></div>
                         <span class="value" id="teacher-students-count">0</span>
+                        <span class="label">إجمالي الطلاب</span>
+                    </div>
+                    <div class="card stat-card">
+                        <div class="icon-box" style="background: #eff6ff; color: #2563eb;"><i class="fas fa-circle-nodes"></i></div>
+                        <span class="value" id="teacher-circles-count">0</span>
+                        <span class="label">عدد الحلقات</span>
                     </div>
                 </div>
-                <div class="card">
-                    <h3>الحلقات المسندة</h3>
-                    <div id="circles-list" class="flex" style="gap:20px; flex-wrap:wrap; margin-top:20px;">
-                        <!-- Circle cards will be loaded here -->
-                    </div>
+                <div id="circles-list" class="grid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap:20px;">
+                    <!-- Circles will be loaded here -->
                 </div>
             </section>
 
@@ -71,17 +67,11 @@
                     </div>
                     <div class="table-container mt-20">
                         <table id="attendance-table">
-                            <thead>
-                                <tr>
-                                    <th>الطالب</th>
-                                    <th>الحالة</th>
-                                    <th>ملاحظات</th>
-                                </tr>
-                            </thead>
+                            <thead><tr><th>اسم الطالب</th><th>الحالة</th><th>ملاحظات</th></tr></thead>
                             <tbody></tbody>
                         </table>
                     </div>
-                    <button class="btn btn-primary mt-20" onclick="saveAttendance()">حفظ الحضور</button>
+                    <button class="btn btn-primary mt-20" onclick="saveAttendance()">حفظ سجل الحضور</button>
                 </div>
             </section>
 
@@ -90,9 +80,9 @@
                 <div class="card">
                     <h3>تسجيل الحفظ والمراجعة</h3>
                     <form id="progressForm" class="mt-20">
-                        <div class="grid" style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
+                        <div class="grid" style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
                             <div class="form-group">
-                                <label>اختيار الطالب</label>
+                                <label>الطالب</label>
                                 <select id="student-select" class="form-control" required></select>
                             </div>
                             <div class="form-group">
@@ -100,55 +90,22 @@
                                 <select id="session-type" class="form-control">
                                     <option value="حفظ">حفظ جديد</option>
                                     <option value="مراجعة">مراجعة</option>
-                                    <option value="اختبار">اختبار</option>
                                 </select>
                             </div>
                             <div class="form-group">
                                 <label>السورة</label>
-                                <select id="sura-name" class="form-control" required>
-                                    <option value="">اختر السورة</option>
-                                </select>
+                                <select id="sura-name" class="form-control" required></select>
                             </div>
                             <div class="form-group">
-                                <label>النطاق (من آية - إلى آية)</label>
-                                <div class="flex" style="gap:5px;">
-                                    <input type="number" id="ayah-from" class="form-control" placeholder="من" required min="1">
-                                    <input type="number" id="ayah-to" class="form-control" placeholder="إلى" required min="1">
+                                <label>النطاق (من - إلى)</label>
+                                <div class="flex" style="gap:10px;">
+                                    <input type="number" id="ayah-from" class="form-control" placeholder="من" required>
+                                    <input type="number" id="ayah-to" class="form-control" placeholder="إلى" required>
                                 </div>
                             </div>
                         </div>
-                        <div class="form-group">
-                            <label>التقييم</label>
-                            <select id="grade" class="form-control">
-                                <option value="ممتاز">ممتاز</option>
-                                <option value="جيد جداً">جيد جداً</option>
-                                <option value="جيد">جيد</option>
-                                <option value="مقبول">مقبول</option>
-                            </select>
-                        </div>
                         <button type="submit" class="btn btn-primary">تسجيل الإنجاز</button>
                     </form>
-                </div>
-            </section>
-
-            <!-- Messages Section -->
-            <section id="messages-section" class="content-section" style="display: none;">
-                <div class="card">
-                    <h3>الرسائل والتعميمات</h3>
-                    <div class="mt-20">
-                        <div class="form-group">
-                            <label>إرسال إلى</label>
-                            <select class="form-control">
-                                <option>جميع الطلاب</option>
-                                <option>أولياء الأمور</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label>نص الرسالة</label>
-                            <textarea class="form-control" rows="4" placeholder="اكتب رسالتك هنا..."></textarea>
-                        </div>
-                        <button class="btn btn-primary" onclick="Utils.showToast('تم إرسال الرسالة بنجاح', 'success')">إرسال</button>
-                    </div>
                 </div>
             </section>
         </main>
