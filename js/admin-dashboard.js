@@ -40,6 +40,79 @@ function loadAllData() {
     loadTeachers();
     loadParents();
     loadCircles();
+    loadRecentActivities();
+}
+
+function loadRecentActivities() {
+    const progress = DataManager.get('progress').slice(-5).reverse();
+    const users = DataManager.get('users');
+    const tbody = document.getElementById('recent-activities');
+    if (!tbody) return;
+    
+    if (progress.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="3" class="text-center">لا توجد نشاطات حديثة</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = '';
+    progress.forEach(p => {
+        const student = users.find(u => u.id === p.studentId);
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>تسجيل ${p.type} (${p.sura})</td>
+            <td>${student ? student.name : 'طالب'}</td>
+            <td>${p.date}</td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+function editUser(id, role) {
+    openUserModal(role, id);
+}
+
+function editCircle(id) {
+    openCircleModal(id);
+}
+
+function deleteCircle(id) {
+    if (confirm('هل أنت متأكد من حذف هذه الحلقة؟')) {
+        DataManager.delete('circles', id);
+        loadCircles();
+        loadStats();
+        Utils.showToast('تم حذف الحلقة بنجاح', 'info');
+    }
+}
+
+function openCircleModal(id = null) {
+    // For now, use a simple prompt or implement a full modal if needed
+    // Let's implement a basic version to ensure it works
+    const circles = DataManager.get('circles');
+    const teachers = DataManager.get('users').filter(u => u.role === 'teacher');
+    
+    if (id) {
+        const circle = circles.find(c => c.id === id);
+        const newName = prompt('اسم الحلقة:', circle.name);
+        if (newName) {
+            DataManager.update('circles', id, { ...circle, name: newName });
+            loadCircles();
+            Utils.showToast('تم التحديث بنجاح', 'success');
+        }
+    } else {
+        const name = prompt('اسم الحلقة الجديدة:');
+        if (name) {
+            DataManager.add('circles', {
+                name: name,
+                level: 'مبتدئ',
+                teacherId: teachers.length > 0 ? teachers[0].id : null,
+                time: '08:00 AM',
+                students: []
+            });
+            loadCircles();
+            loadStats();
+            Utils.showToast('تمت إضافة الحلقة بنجاح', 'success');
+        }
+    }
 }
 
 function loadStudents() {

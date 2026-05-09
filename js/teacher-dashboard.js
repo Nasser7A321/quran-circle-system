@@ -57,15 +57,25 @@ function loadTeacherData() {
         // Create circle card
         const card = document.createElement('div');
         card.className = 'card';
-        card.style.width = '250px';
         card.innerHTML = `
-            <div class="flex-between">
-                <h4>${circle.name}</h4>
+            <div class="flex-between" style="margin-bottom: 15px;">
+                <h4 style="font-size: 1.2rem; font-weight: 800;">${circle.name}</h4>
                 <button class="btn btn-secondary btn-sm" onclick="editCircleInfo(${circle.id})"><i class="fas fa-edit"></i></button>
             </div>
-            <p>المستوى: ${circle.level}</p>
-            <p>الوقت: ${circle.time}</p>
-            <p>الطلاب: ${circle.students.length}</p>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+                <div class="flex" style="gap: 10px; color: var(--text-muted);">
+                    <i class="fas fa-layer-group" style="width: 20px;"></i>
+                    <span>المستوى: ${circle.level}</span>
+                </div>
+                <div class="flex" style="gap: 10px; color: var(--text-muted);">
+                    <i class="fas fa-clock" style="width: 20px;"></i>
+                    <span>الوقت: ${circle.time}</span>
+                </div>
+                <div class="flex" style="gap: 10px; color: var(--text-muted);">
+                    <i class="fas fa-users" style="width: 20px;"></i>
+                    <span>الطلاب: ${circle.students.length}</span>
+                </div>
+            </div>
         `;
         circlesList.appendChild(card);
 

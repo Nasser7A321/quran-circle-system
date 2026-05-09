@@ -59,38 +59,43 @@ function loadStudentData() {
     const progress = DataManager.get('progress').filter(p => p.studentId === user.id);
     const attendance = DataManager.get('attendance').filter(a => a.studentId === user.id);
     
+    document.getElementById('total-sessions').textContent = progress.length;
+    
+    const rate = attendance.length > 0 
+        ? Math.round((attendance.filter(a => a.status === 'حاضر').length / attendance.length) * 100) 
+        : 0;
+    document.getElementById('attendance-rate').textContent = `${rate}%`;
+
     // Load Progress Table
     const progressTbody = document.querySelector('#student-progress-table tbody');
-    progressTbody.innerHTML = '';
-    progress.reverse().forEach(p => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-            <td>${p.date}</td>
-            <td>${p.type}</td>
-            <td>${p.sura}</td>
-            <td>${p.range}</td>
-            <td><span class="badge badge-success">${p.grade}</span></td>
-        `;
-        progressTbody.appendChild(tr);
-    });
+    if (progressTbody) {
+        progressTbody.innerHTML = '';
+        progress.reverse().forEach(p => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${p.date}</td>
+                <td><span class="badge badge-info">${p.type}</span></td>
+                <td>${p.sura}</td>
+                <td>${p.range}</td>
+                <td><span class="badge badge-success">${p.grade || 'ممتاز'}</span></td>
+            `;
+            progressTbody.appendChild(tr);
+        });
+    }
 
     // Load Attendance Table
     const attendanceTbody = document.querySelector('#student-attendance-table tbody');
-    attendanceTbody.innerHTML = '';
-    attendance.reverse().forEach(a => {
-        const tr = document.createElement('tr');
-        const statusClass = a.status === 'حاضر' ? 'badge-success' : (a.status === 'غائب' ? 'badge-danger' : 'badge-warning');
-        tr.innerHTML = `
-            <td>${a.date}</td>
-            <td><span class="badge ${statusClass}">${a.status}</span></td>
-            <td>${a.note || '-'}</td>
-        `;
-        attendanceTbody.appendChild(tr);
-    });
-
-    // Update Progress Circle (Mock calculation)
-    const progressPercent = Math.min(progress.length * 5, 100); // Just for demo
-    const circle = document.getElementById('overall-progress');
-    circle.style.background = `conic-gradient(var(--primary-color) ${progressPercent}%, #eee 0%)`;
-    circle.querySelector('.progress-value').textContent = `${progressPercent}%`;
+    if (attendanceTbody) {
+        attendanceTbody.innerHTML = '';
+        attendance.reverse().forEach(a => {
+            const tr = document.createElement('tr');
+            const statusClass = a.status === 'حاضر' ? 'badge-success' : (a.status === 'غائب' ? 'badge-danger' : 'badge-warning');
+            tr.innerHTML = `
+                <td>${a.date}</td>
+                <td><span class="badge ${statusClass}">${a.status}</span></td>
+                <td>${a.note || '-'}</td>
+            `;
+            attendanceTbody.appendChild(tr);
+        });
+    }
 }
