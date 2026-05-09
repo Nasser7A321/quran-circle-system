@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم الطالب - نظام الحلقات</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .progress-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: conic-gradient(var(--primary-color) 0%, #eee 0%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin: 0 auto;
+        }
+        .progress-circle::before {
+            content: "";
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: var(--card-bg);
+            border-radius: 50%;
+        }
+        .progress-value {
+            position: relative;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar" style="background: #fbc02d;">
+            <div class="sidebar-header">
+                <h3 style="color: #333;">بوابة الطالب</h3>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active" onclick="showSection('my-progress')" style="color: #333;"><i class="fas fa-chart-line"></i> إنجازاتي</a></li>
+                <li><a href="#" onclick="showSection('my-attendance')" style="color: #333;"><i class="fas fa-calendar-check"></i> حضوري</a></li>
+                <li><a href="#" onclick="showSection('my-tasks')" style="color: #333;"><i class="fas fa-tasks"></i> المهام والجوائز</a></li>
+                <li><a href="#" onclick="Auth.logout()" style="color: #333;"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-title flex" style="gap:10px; align-items:center;">
+                    <button class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                    <h2 id="section-title">إنجازاتي</h2>
+                </div>
+                <div class="header-actions flex" style="gap:15px; align-items:center;">
+                    <button class="btn btn-secondary btn-sm" onclick="Utils.toggleDarkMode()" title="تبديل الوضع الليلي">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="user-profile">
+                        <span id="user-name">الطالب</span>
+                        <div class="user-avatar" style="background: var(--student-color); color: #333;">ع</div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- My Progress Section -->
+            <section id="my-progress-section" class="content-section">
+                <div class="grid" style="display:grid; grid-template-columns: 1fr 2fr; gap:20px;">
+                    <div class="card text-center">
+                        <h3>نسبة الختم</h3>
+                        <div class="progress-circle" id="overall-progress">
+                            <span class="progress-value">0%</span>
+                        </div>
+                        <p class="mt-20">أحسنت! استمر في التقدم</p>
+                    </div>
+                    <div class="card">
+                        <h3>آخر سجلات الحفظ</h3>
+                        <div class="table-container">
+                            <table id="student-progress-table">
+                                <thead>
+                                    <tr>
+                                        <th>التاريخ</th>
+                                        <th>النوع</th>
+                                        <th>السورة</th>
+                                        <th>المقدار</th>
+                                        <th>التقييم</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- My Attendance Section -->
+            <section id="my-attendance-section" class="content-section" style="display: none;">
+                <div class="card">
+                    <h3>سجل الحضور الشخصي</h3>
+                    <div class="table-container mt-20">
+                        <table id="student-attendance-table">
+                            <thead>
+                                <tr>
+                                    <th>التاريخ</th>
+                                    <th>الحالة</th>
+                                    <th>ملاحظة المعلم</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- My Tasks Section -->
+            <section id="my-tasks-section" class="content-section" style="display: none;">
+                <div class="card">
+                    <h3>المهام اليومية</h3>
+                    <div id="tasks-list" class="mt-20">
+                        <!-- Tasks will be loaded here -->
+                    </div>
+                </div>
+                
+                <div class="card mt-20">
+                    <h3>أوسمتي وإنجازاتي</h3>
+                    <div id="achievements-list" class="flex" style="gap:15px; margin-top:15px; flex-wrap:wrap;">
+                        <div class="achievement-item text-center" style="width:80px;">
+                            <div style="font-size:2rem;">🏆</div>
+                            <span style="font-size:0.7rem;">حضور متميز</span>
+                        </div>
+                        <div class="achievement-item text-center" style="width:80px;">
+                            <div style="font-size:2rem;">⭐</div>
+                            <span style="font-size:0.7rem;">حفظ متقن</span>
+                        </div>
+                        <div class="achievement-item text-center" style="width:80px; opacity:0.3;">
+                            <div style="font-size:2rem;">🥇</div>
+                            <span style="font-size:0.7rem;">ختم جزء</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/data-manager.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/student-dashboard.js"></script>
+</body>
+</html>

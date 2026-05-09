@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة حلقات التحفيظ - تسجيل الدخول</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary-color), #1b5e20);
+        }
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+            padding: 40px;
+            text-align: center;
+        }
+        .login-card h1 {
+            margin-bottom: 30px;
+            color: var(--primary-color);
+            font-size: 1.8rem;
+        }
+        .login-card img {
+            width: 80px;
+            margin-bottom: 20px;
+        }
+        .role-hint {
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #666;
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: right;
+        }
+    </style>
+</head>
+<body>
+    <div class="card login-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/2904/2904843.png" alt="Logo">
+        <h1>منصة إدارة الحلقات</h1>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">اسم المستخدم</label>
+                <input type="text" id="username" class="form-control" required placeholder="أدخل اسم المستخدم">
+            </div>
+            <div class="form-group">
+                <label for="password">كلمة المرور</label>
+                <input type="password" id="password" class="form-control" required placeholder="أدخل كلمة المرور">
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 10px;">دخول</button>
+        </form>
+        <div class="role-hint">
+            <strong>بيانات تجريبية:</strong><br>
+            المدير: admin / 123<br>
+            المعلم: teacher1 / 123<br>
+            الطالب: student1 / 123
+        </div>
+    </div>
+
+    <script src="js/data-manager.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils.js"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            
+            const result = Auth.login(user, pass);
+            if (result.success) {
+                Utils.showToast('تم تسجيل الدخول بنجاح', 'success');
+                setTimeout(() => {
+                    window.location.href = `dashboard-${result.role}.html`;
+                }, 1000);
+            } else {
+                Utils.showToast(result.message, 'danger');
+            }
+        });
+    </script>
+</body>
+</html>

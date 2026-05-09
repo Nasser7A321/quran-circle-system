@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة تحكم المقيّم - نظام الحلقات</title>
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar" style="background: #c62828;">
+            <div class="sidebar-header">
+                <h3>بوابة المقيّم</h3>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active"><i class="fas fa-star"></i> تقييم الطلاب</a></li>
+                <li><a href="#" onclick="Auth.logout()"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-title flex" style="gap:10px; align-items:center;">
+                    <button class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                    <h2>تقييم الطلاب</h2>
+                </div>
+                <div class="header-actions flex" style="gap:15px; align-items:center;">
+                    <button class="btn btn-secondary btn-sm" onclick="Utils.toggleDarkMode()" title="تبديل الوضع الليلي">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <div class="user-profile">
+                        <span id="user-name">المقيّم</span>
+                        <div class="user-avatar" style="background: var(--evaluator-color);">م</div>
+                    </div>
+                </div>
+            </header>
+
+            <section class="content-section">
+                <div class="card">
+                    <h3>طلاب بانتظار التقييم</h3>
+                    <div class="table-container mt-20">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>الطالب</th>
+                                    <th>الحلقة</th>
+                                    <th>المستوى المرشح</th>
+                                    <th>الإجراء</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>عمر خالد</td>
+                                    <td>حلقة الفجر</td>
+                                    <td>جزء عم</td>
+                                    <td><button class="btn btn-primary btn-sm">بدء التقييم</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="js/data-manager.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/evaluator-dashboard.js"></script>
+</body>
+</html>
