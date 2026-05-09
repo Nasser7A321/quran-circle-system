@@ -85,34 +85,28 @@ function deleteCircle(id) {
 }
 
 function openCircleModal(id = null) {
-    // For now, use a simple prompt or implement a full modal if needed
-    // Let's implement a basic version to ensure it works
-    const circles = DataManager.get('circles');
+    const modal = document.getElementById('circleModal');
+    const form = document.getElementById('circleForm');
+    const title = document.getElementById('circleModalTitle');
+    const teacherSelect = document.getElementById('circle-teacher');
+    
+    title.textContent = id ? 'تعديل حلقة' : 'إنشاء حلقة جديدة';
+    form.reset();
+    document.getElementById('edit-circle-id').value = id || '';
+    
+    // Load teachers into select
     const teachers = DataManager.get('users').filter(u => u.role === 'teacher');
+    teacherSelect.innerHTML = '<option value="">اختر معلماً...</option>' + 
+        teachers.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
     
     if (id) {
-        const circle = circles.find(c => c.id === id);
-        const newName = prompt('اسم الحلقة:', circle.name);
-        if (newName) {
-            DataManager.update('circles', id, { ...circle, name: newName });
-            loadCircles();
-            Utils.showToast('تم التحديث بنجاح', 'success');
-        }
-    } else {
-        const name = prompt('اسم الحلقة الجديدة:');
-        if (name) {
-            DataManager.add('circles', {
-                name: name,
-                level: 'مبتدئ',
-                teacherId: teachers.length > 0 ? teachers[0].id : null,
-                time: '08:00 AM',
-                students: []
-            });
-            loadCircles();
-            loadStats();
-            Utils.showToast('تمت إضافة الحلقة بنجاح', 'success');
-        }
+        const circle = DataManager.get('circles').find(c => c.id === parseInt(id));
+        document.getElementById('circle-name').value = circle.name;
+        document.getElementById('circle-level').value = circle.level;
+        teacherSelect.value = circle.teacherId;
     }
+    
+    modal.style.display = 'block';
 }
 
 function loadStudents() {
@@ -182,12 +176,17 @@ function loadParents() {
         
         const tr = document.createElement('tr');
         tr.innerHTML = `
-            <td>${parent.name}</td>
-            <td>${childrenNames || '<span class="text-muted">لا يوجد</span>'}</td>
+            <td>
+                <div class="flex" style="gap:10px; align-items:center;">
+                    <div class="user-avatar" style="width:30px; height:30px; font-size:0.7rem; background: var(--secondary);">${parent.name[0]}</div>
+                    <span>${parent.name}</span>
+                </div>
+            </td>
+            <td><span class="badge badge-info">${(parent.children || []).length} أبناء</span></td>
             <td>
                 <div class="flex" style="gap:5px;">
-                    <button class="btn btn-secondary btn-sm" onclick="editUser(${parent.id}, 'parent')"><i class="fas fa-edit"></i></button>
-                    <button class="btn btn-danger btn-sm" onclick="deleteUser(${parent.id})"><i class="fas fa-trash"></i></button>
+                    <button class="btn btn-secondary btn-sm" onclick="editUser(${parent.id}, 'parent')" title="تعديل"><i class="fas fa-edit"></i></button>
+                    <button class="btn btn-danger btn-sm" onclick="deleteUser(${parent.id})" title="حذف"><i class="fas fa-trash"></i></button>
                 </div>
             </td>
         `;
@@ -225,8 +224,39 @@ function openUserModal(role, id = null) {
     document.getElementById('edit-user-id').value = id || '';
     document.getElementById('userModalTitle').textContent = id ? 'تعديل بيانات' : `إضافة ${getRoleName(role)}`;
     
-    if (id) {
-        const user = DataManager.get('users').find(u => u.id === id);
+    const extraFields = document.getElementById('extra-fields');
+    extraFields.innerHTML = '';
+    
+    const users = DataManager.get('users');
+    const circles = DataManager.get('circles');
+    const user = id ? users.find(u => u.id === parseInt(id)) : null;
+
+    if (role === 'student') {
+        const circleOptions = circles.map(c => `<option value="${c.id}" ${user && c.students.includes(user.id) ? 'selected' : ''}>${c.name}</option>`).join('');
+        extraFields.innerHTML = `
+            <div class="form-group">
+                <label>الحلقة</label>
+                <select id="student-circle" class="form-control">
+                    <option value="">اختر حلقة...</option>
+                    ${circleOptions}
+                </select>
+            </div>
+        `;
+    } else if (role === 'parent') {
+        const students = users.filter(u => u.role === 'student');
+        const studentOptions = students.map(s => `<option value="${s.id}" ${user && user.children && user.children.includes(s.id) ? 'selected' : ''}>${s.name}</option>`).join('');
+        extraFields.innerHTML = `
+            <div class="form-group">
+                <label>الأبناء (يمكن اختيار أكثر من واحد)</label>
+                <select id="parent-children" class="form-control" multiple style="height: 100px;">
+                    ${studentOptions}
+                </select>
+                <small class="text-muted">اضغط Ctrl لاختيار أكثر من طالب</small>
+            </div>
+        `;
+    }
+
+    if (id && user) {
         document.getElementById('new-name').value = user.name;
         document.getElementById('new-username').value = user.username;
         document.getElementById('new-password').value = user.password;
@@ -248,26 +278,85 @@ function closeModal(id) {
 
 document.getElementById('userForm').addEventListener('submit', (e) => {
     e.preventDefault();
-    const id = document.getElementById('edit-user-id').value;
+    const id = document.getElementById('edit-user-id').value ? parseInt(document.getElementById('edit-user-id').value) : null;
     const role = document.getElementById('user-role').value;
+    
     const userData = {
         name: document.getElementById('new-name').value,
         username: document.getElementById('new-username').value,
         password: document.getElementById('new-password').value,
         role: role,
-        joinDate: new Date().toISOString().split('T')[0]
+        joinDate: id ? DataManager.get('users').find(u => u.id === id).joinDate : new Date().toISOString().split('T')[0]
     };
-    
+
+    if (role === 'parent') {
+        const selectedChildren = Array.from(document.getElementById('parent-children').selectedOptions).map(opt => parseInt(opt.value));
+        userData.children = selectedChildren;
+    }
+
+    let savedUser;
     if (id) {
-        DataManager.update('users', parseInt(id), userData);
+        DataManager.update('users', id, userData);
+        savedUser = { ...userData, id: id };
         Utils.showToast('تم التحديث بنجاح', 'success');
     } else {
-        DataManager.add('users', userData);
+        savedUser = DataManager.add('users', userData);
         Utils.showToast('تمت الإضافة بنجاح', 'success');
     }
+
+    // Handle Student-Circle relationship
+    if (role === 'student') {
+        const circleId = document.getElementById('student-circle').value;
+        const circles = DataManager.get('circles');
+        
+        // Remove student from all circles first
+        circles.forEach(c => {
+            if (c.students.includes(savedUser.id)) {
+                c.students = c.students.filter(sid => sid !== savedUser.id);
+                DataManager.update('circles', c.id, c);
+            }
+        });
+
+        // Add to selected circle
+        if (circleId) {
+            const circle = circles.find(c => c.id === parseInt(circleId));
+            if (circle && !circle.students.includes(savedUser.id)) {
+                circle.students.push(savedUser.id);
+                DataManager.update('circles', circle.id, circle);
+            }
+        }
+    }
+
     closeModal('userModal');
     loadAllData();
     loadStats();
+
+    // Circle Form Listener
+    const circleForm = document.getElementById('circleForm');
+    if (circleForm) {
+        circleForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('edit-circle-id').value ? parseInt(document.getElementById('edit-circle-id').value) : null;
+            const circleData = {
+                name: document.getElementById('circle-name').value,
+                level: document.getElementById('circle-level').value,
+                teacherId: parseInt(document.getElementById('circle-teacher').value),
+                time: '08:00 AM',
+                students: id ? DataManager.get('circles').find(c => c.id === id).students : []
+            };
+
+            if (id) {
+                DataManager.update('circles', id, circleData);
+                Utils.showToast('تم تحديث الحلقة بنجاح', 'success');
+            } else {
+                DataManager.add('circles', circleData);
+                Utils.showToast('تم إنشاء الحلقة بنجاح', 'success');
+            }
+            closeModal('circleModal');
+            loadAllData();
+            loadStats();
+        });
+    }
 });
 
 function deleteUser(id) {
