@@ -29,16 +29,21 @@
 
         <main class="main-content">
             <header class="top-header">
-                <div class="header-title flex-center" style="gap:15px;">
-                    <button class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
-                    <h2 id="section-title">الرئيسية</h2>
+                <div class="header-left">
+                    <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                    <div class="header-title">
+                        <h2 id="section-title">الرئيسية</h2>
+                    </div>
                 </div>
                 <div class="header-actions flex" style="gap:15px; align-items:center;">
-                    <button class="btn btn-secondary" onclick="Utils.toggleDarkMode()" title="تبديل الوضع">
+                    <button class="btn btn-secondary btn-sm" onclick="Utils.toggleDarkMode()" title="تبديل الوضع">
                         <i class="fas fa-moon"></i>
                     </button>
+                    <button class="btn btn-secondary btn-sm hide-mobile" onclick="Utils.exportToJSON('users')" title="تصدير البيانات">
+                        <i class="fas fa-download"></i>
+                    </button>
                     <div class="user-profile">
-                        <span id="user-name">المدير العام</span>
+                        <span id="user-name" class="hide-mobile">المدير العام</span>
                         <div class="user-avatar">أ</div>
                     </div>
                 </div>

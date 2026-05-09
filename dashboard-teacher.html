@@ -26,15 +26,19 @@
 
         <main class="main-content">
             <header class="top-header">
-                <div class="header-title flex-center" style="gap:15px;">
-                    <button class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
-                    <h2 id="section-title">حلقاتي</h2>
+                <div class="header-left">
+                    <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+                    <div class="header-title">
+                        <h2 id="section-title">حلقاتي</h2>
+                    </div>
                 </div>
                 <div class="header-actions flex" style="gap:15px; align-items:center;">
-                    <button class="btn btn-secondary" onclick="Utils.toggleDarkMode()"><i class="fas fa-moon"></i></button>
+                    <button class="btn btn-secondary btn-sm" onclick="Utils.toggleDarkMode()" title="تبديل الوضع">
+                        <i class="fas fa-moon"></i>
+                    </button>
                     <div class="user-profile">
-                        <span id="user-name">المعلم</span>
-                        <div class="user-avatar" style="background: var(--secondary-color);">م</div>
+                        <span id="user-name" class="hide-mobile">المعلم</span>
+                        <div class="user-avatar">م</div>
                     </div>
                 </div>
             </header>

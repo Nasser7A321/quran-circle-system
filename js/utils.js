@@ -60,8 +60,13 @@ const Utils = {
 };
 
 function toggleSidebar() {
-    const sidebar = document.querySelector('.sidebar');
-    sidebar.classList.toggle('active');
+    if (window.innerWidth <= 768) {
+        document.body.classList.toggle('sidebar-active');
+    } else {
+        document.body.classList.toggle('sidebar-closed');
+    }
+    // Re-adjust tables after layout change
+    setTimeout(Utils.adjustTableFontSize, 300);
 }
 
 // Close sidebar when clicking outside on mobile

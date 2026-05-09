@@ -142,26 +142,28 @@ body {
 .table-container {
     background: var(--card-bg);
     border-radius: var(--radius-md);
-    overflow-x: auto; /* Enable horizontal scroll */
+    overflow-x: auto;
     border: 1px solid var(--border);
     -webkit-overflow-scrolling: touch;
-    max-width: 100%;
+    width: 100%;
+    position: relative;
 }
 
 table {
     width: 100%;
     border-collapse: separate;
     border-spacing: 0;
-    min-width: 600px; /* Ensure table doesn't squash too much */
+    min-width: 100%; /* Start with 100% */
 }
 
-@media (max-width: 600px) {
-    table {
-        font-size: 0.75rem; /* Auto-shrink font on small screens */
-        min-width: 450px;
+@media (max-width: 768px) {
+    .table-container {
+        margin: 0 -15px; /* Pull slightly out to give more room on mobile */
+        width: calc(100% + 30px);
+        border-radius: 0;
     }
-    td, th {
-        padding: 12px 10px;
+    table {
+        min-width: 500px; /* Force scroll if content is too wide */
     }
 }
 
@@ -211,3 +213,6 @@ tr:hover td {
 .grid { display: grid; gap: 24px; }
 .mt-20 { margin-top: 20px; }
 .text-center { text-align: center; }
+@media (max-width: 768px) {
+    .hide-mobile { display: none !important; }
+}
