@@ -59,7 +59,10 @@ function loadTeacherData() {
         card.className = 'card';
         card.style.width = '250px';
         card.innerHTML = `
-            <h4>${circle.name}</h4>
+            <div class="flex-between">
+                <h4>${circle.name}</h4>
+                <button class="btn btn-secondary btn-sm" onclick="editCircleInfo(${circle.id})"><i class="fas fa-edit"></i></button>
+            </div>
             <p>المستوى: ${circle.level}</p>
             <p>الوقت: ${circle.time}</p>
             <p>الطلاب: ${circle.students.length}</p>
@@ -96,6 +99,19 @@ function loadTeacherData() {
     });
     
     document.getElementById('teacher-students-count').textContent = totalStudents;
+}
+
+function editCircleInfo(id) {
+    const circle = DataManager.get('circles').find(c => c.id === id);
+    if (circle) {
+        const newName = prompt('اسم الحلقة الجديد:', circle.name);
+        const newTime = prompt('وقت الحلقة الجديد:', circle.time);
+        if (newName && newTime) {
+            DataManager.update('circles', id, { ...circle, name: newName, time: newTime });
+            loadTeacherData();
+            Utils.showToast('تم تحديث بيانات الحلقة', 'success');
+        }
+    }
 }
 
 function saveAttendance() {

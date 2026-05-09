@@ -86,13 +86,13 @@
             </section>
 
             <!-- Users Section -->
-            <section id="users-section" class="content-section" style="display: none;">
-                <div class="flex-between" style="margin-bottom: 20px;">
-                    <h3>قائمة المستخدمين</h3>
-                    <button class="btn btn-primary" onclick="openModal('userModal')">إضافة مستخدم جديد</button>
-                </div>
+                <section id="users-section" class="content-section" style="display: none;">
                 <div class="card">
-                    <div class="table-container">
+                    <div class="flex-between">
+                        <h3>قائمة المستخدمين</h3>
+                        <button class="btn btn-primary btn-sm" onclick="openModal('userModal')"><i class="fas fa-plus"></i> إضافة مستخدم</button>
+                    </div>
+                    <div class="table-container mt-20">
                         <table id="users-table">
                             <thead>
                                 <tr>
@@ -109,13 +109,13 @@
             </section>
 
             <!-- Circles Section -->
-            <section id="circles-section" class="content-section" style="display: none;">
-                <div class="flex-between" style="margin-bottom: 20px;">
-                    <h3>إدارة الحلقات</h3>
-                    <button class="btn btn-primary" onclick="openModal('circleModal')">إنشاء حلقة جديدة</button>
-                </div>
+             <section id="circles-section" class="content-section" style="display: none;">
                 <div class="card">
-                    <div class="table-container">
+                    <div class="flex-between">
+                        <h3>إدارة الحلقات</h3>
+                        <button class="btn btn-primary btn-sm" onclick="openModal('circleModal')"><i class="fas fa-plus"></i> إضافة حلقة</button>
+                    </div>
+                    <div class="table-container mt-20">
                         <table id="circles-table">
                             <thead>
                                 <tr>
@@ -173,10 +173,12 @@
     </div>
 
     <!-- Modals -->
+    <!-- User Modal -->
     <div id="userModal" class="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
         <div class="card" style="max-width:500px; margin:50px auto;">
-            <h3>إضافة مستخدم</h3>
+            <h3 id="userModalTitle">إضافة مستخدم</h3>
             <form id="userForm">
+                <input type="hidden" id="edit-user-id">
                 <div class="form-group">
                     <label>الاسم الكامل</label>
                     <input type="text" id="new-name" class="form-control" required>
@@ -203,6 +205,88 @@
                     <button type="button" class="btn btn-secondary" onclick="closeModal('userModal')">إلغاء</button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <!-- Circle Modal -->
+    <div id="circleModal" class="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
+        <div class="card" style="max-width:500px; margin:50px auto;">
+            <h3 id="circleModalTitle">إضافة حلقة</h3>
+            <form id="circleForm">
+                <input type="hidden" id="edit-circle-id">
+                <div class="form-group">
+                    <label>اسم الحلقة</label>
+                    <input type="text" id="circle-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>المستوى</label>
+                    <input type="text" id="circle-level" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>المعلم المسؤول</label>
+                    <select id="circle-teacher" class="form-control" required></select>
+                </div>
+                <div class="form-group">
+                    <label>الوقت</label>
+                    <input type="text" id="circle-time" class="form-control" placeholder="مثلاً: 05:00 AM" required>
+                </div>
+                <div class="flex-center" style="gap:10px;">
+                    <button type="submit" class="btn btn-primary">حفظ</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('circleModal')">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Student Transfer Modal -->
+    <div id="transferModal" class="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
+        <div class="card" style="max-width:400px; margin:100px auto;">
+            <h3>نقل طالب إلى حلقة أخرى</h3>
+            <form id="transferForm">
+                <input type="hidden" id="transfer-student-id">
+                <div class="form-group">
+                    <label>الطالب</label>
+                    <input type="text" id="transfer-student-name" class="form-control" readonly>
+                </div>
+                <div class="form-group">
+                    <label>الحلقة الجديدة</label>
+                    <select id="new-circle-id" class="form-control" required></select>
+                </div>
+                <div class="flex-center" style="gap:10px;">
+                    <button type="submit" class="btn btn-primary">تأكيد النقل</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('transferModal')">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Student Profile Modal -->
+    <div id="studentProfileModal" class="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:1000;">
+        <div class="card" style="max-width:800px; margin:30px auto; max-height:90vh; overflow-y:auto;">
+            <div class="flex-between">
+                <h3 id="profile-student-name">ملف الطالب</h3>
+                <button class="btn btn-secondary btn-sm" onclick="closeModal('studentProfileModal')">إغلاق</button>
+            </div>
+            <div class="grid mt-20" style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+                <div class="card">
+                    <h4>سجل التسميع</h4>
+                    <div class="table-container">
+                        <table id="profile-progress-table">
+                            <thead><tr><th>التاريخ</th><th>السورة</th><th>المقدار</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card">
+                    <h4>سجل الحضور</h4>
+                    <div class="table-container">
+                        <table id="profile-attendance-table">
+                            <thead><tr><th>التاريخ</th><th>الحالة</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
